@@ -17,11 +17,11 @@
 			Menerima pesanan<br>
 			wa/telp 0823-2292-2654
 			<hr>
-			{{ displayDateTime($journal->created_at) }}<br>
+			{{ displayDateTime($transaction->created_at) }}<br>
 		</div>
 		<div style="text-align: center;">
-			{{ $journal->name }}<br>
-			{{ showRupiah($journal->debit) }}
+			{{ $transaction->note }}<br>
+			{{ showRupiah($transaction->nominal) }}
 			<hr>
 			Terima kasih<br>
 			Keberkahan di setiap transaksi

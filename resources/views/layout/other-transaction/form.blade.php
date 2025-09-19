@@ -8,11 +8,9 @@
                 @else
                     <select class="form-control select2" style="width: 100%;" name="type" onchange="showother_payment()" id="type">
                         <!-- <div> -->
-                            <option value="box_transaction">Penjualan Lainnya (Kardus/Jasa Kado/dll)</option>
+                            <option value="box_transaction">Penjualan Lainnya (Kardus/dll)</option>
                             <option value="ongkir_transaction">Biaya Ongkir</option>
-                            <option value="piutang_transaction">Pembayaran Piutang</option>
                             <option value="pulsa_transaction">Penjualan Pulsa/Token Listrik</option>
-                            <option value="cash_transaction">Titipan Uang Pembayaran Bu Maryati/Toko Kuncen</option>
                         <!-- </div> -->
                     </select>
                 @endif
@@ -56,51 +54,13 @@
             </div>
         </div>
 
-        <div class="form-group" id='payment'>
-            {!! Form::label('payment', 'Jenis Pembayaran', array('class' => 'col-sm-12')) !!}
-            <div class="col-sm-5">
-                @if($SubmitButtonText == 'View')
-                    {!! Form::text('payment', null, array('class' => 'form-control', 'readonly' => 'readonly')) !!}
-                @else
-                    <select class="form-control select2" style="width: 100%;" name="payment">
-                        <!-- <div> -->
-                            <option value="cash">Tunai/Cash</option>
-                            <option value="transfer">Transfer</option>
-                        <!-- </div> -->
-                    </select>
-                @endif
-            </div>
-        </div>
-
-        <div class="form-group" id="buy_price_div">
-            {!! Form::label('buy_price', 'Harga Beli Pulsa/Token', array('class' => 'col-sm-12')) !!}
-            <div class="col-sm-5">
-                @if($SubmitButtonText == 'View')
-                    {!! Form::text('buy_price', null, array('class' => 'form-control', 'readonly' => 'readonly')) !!}
-                @else
-                    {!! Form::text('buy_price', null, array('class' => 'form-control', 'onkeyup' => 'formatNumber("buy_price")')) !!}
-                @endif
-            </div>
-        </div>
-
         <div class="form-group">
-            {!! Form::label('money', 'Harga Jual/Nominal', array('class' => 'col-sm-12')) !!}
+            {!! Form::label('nominal', 'Harga Jual/Nominal', array('class' => 'col-sm-12')) !!}
             <div class="col-sm-5">
                 @if($SubmitButtonText == 'View')
-                    {!! Form::text('money', null, array('class' => 'form-control', 'readonly' => 'readonly')) !!}
+                    {!! Form::text('nominal', null, array('class' => 'form-control', 'readonly' => 'readonly')) !!}
                 @else
-                    {!! Form::text('money', null, array('class' => 'form-control', 'onkeyup' => 'formatNumber("money")', 'id' => 'money')) !!}
-                @endif
-            </div>
-        </div>
-
-        <div class="form-group" id="no_token">
-            {!! Form::label('no_token', 'No Token Listrik/Nomor HP', array('class' => 'col-sm-12')) !!}
-            <div class="col-sm-5">
-                @if($SubmitButtonText == 'View')
-                    {!! Form::text('no_token', null, array('class' => 'form-control', 'readonly' => 'readonly')) !!}
-                @else
-                    {!! Form::text('no_token', null, array('class' => 'form-control')) !!}
+                    {!! Form::text('nominal', null, array('class' => 'form-control', 'onkeyup' => 'formatNumber("nominal")', 'id' => 'nominal')) !!}
                 @endif
             </div>
         </div>

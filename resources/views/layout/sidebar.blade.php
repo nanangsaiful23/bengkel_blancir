@@ -170,6 +170,7 @@
       @endif
       @if(\Auth::user()->email == 'admin')
         <li class="header">LAPORAN KEUANGAN</li>
+        <li class="{{ Request::segment(2) == 'report' && Request::segment(3) == 'daily' ? 'active' : ''  }}"><a href="{{ url('/' . $role . '/report/daily') }}"><i class="fa fa-book"></i> Laporan Harian</a></li>
       @endif
     </ul>
   </section>

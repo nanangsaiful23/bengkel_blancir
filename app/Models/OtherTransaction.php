@@ -12,7 +12,7 @@ class OtherTransaction extends Model
     use SoftDeletes;
     
     protected $fillable = [
-        'type', 'name', 'nominal'
+        'type', 'nominal', 'note'
     ];
 
     protected $hidden = [

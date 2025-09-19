@@ -33,7 +33,7 @@
             <table id="example1" class="table table-bordered table-striped">
               <thead>
               <tr>
-                <th width="10%">Tanggal</th>
+                <th width="20%">Tanggal</th>
                 <th>Transaksi</th>
                 <th>Jumlah</th>
               </tr>
@@ -41,9 +41,9 @@
               <tbody id="table-good">
                 @foreach($other_transactions as $transaction)
                   <tr>
-                    <td>{{ displayDate($transaction->journal_date) }}</td>
-                    <td>{{ $transaction->name }}</td>
-                    <td>{{ showRupiah($transaction->debit) }}</td>
+                    <td>{{ displayDate($transaction->created_at) . ', ' . date('H:i:s', strtotime($transaction->created_at)) }}</td>
+                    <td>{{ $transaction->note }}</td>
+                    <td>{{ showRupiah($transaction->nominal) }}</td>
                   </tr>
                 @endforeach
               </tbody>

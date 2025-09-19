@@ -183,6 +183,10 @@ Route::group(['prefix' => 'other-transaction'], function () {
 	Route::get('/{start_date}/{end_date}/{pagination}', 'OtherTransactionController@index');
 });
 
+Route::group(['prefix' => 'report'], function () {
+	Route::get('/daily', 'ReportController@daily');
+});
+
 Route::group(['prefix' => 'retur'], function () {
 	Route::get('/create', 'ReturController@create');
 	Route::post('/store', 'ReturController@store')->name('retur.store');
